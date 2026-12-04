@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>팀별 홈페이지 제출 및 시연 포털</title>
+  <style>
+    :root {
+      --bg: #f4f6fa;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --line: #e2e8f0;
+      --primary: #1d4ed8;
+      --primary-hover: #1e40af;
+      --soft: #eff6ff;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans KR", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    header {
+      background: var(--card);
+      border-bottom: 1px solid var(--line);
+      padding: 24px;
+    }
+
+    .wrap {
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 1.5rem;
+    }
+
+    .desc {
+      margin: 6px 0 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    main {
+      padding: 24px;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 20px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .search-box {
+      flex: 1;
+      min-width: 220px;
+      max-width: 360px;
+      padding: 9px 12px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--card);
+      font: inherit;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 9px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn.primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .btn.primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .team-name {
+      margin: 0;
+      font-size: 1.1rem;
+    }
+
+    .tag {
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--soft);
+      color: var(--primary);
+      white-space: nowrap;
+    }
+
+    .topic {
+      margin: 6px 0 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .url-preview {
+      font-size: 0.8rem;
+      color: var(--muted);
+      background: #f8fafc;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 6px 8px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .actions .btn {
+      flex: 1;
+      min-width: 110px;
+    }
+
+    /* 제출안내 섹션 스타일 */
+    .guide-section {
+      margin-top: 36px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 28px;
+    }
+
+    .guide-title {
+      margin: 0 0 14px;
+      font-size: 2rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      border-bottom: 2px solid var(--line);
+      padding-bottom: 12px;
+    }
+
+    .guide-section h3 {
+      margin: 24px 0 8px;
+      font-size: 1.2rem;
+    }
+
+    .guide-section h4 {
+      margin: 16px 0 6px;
+      font-size: 1.02rem;
+    }
+
+    .guide-section p,
+    .guide-section li {
+      font-size: 0.96rem;
+    }
+
+    .guide-section ul,
+    .guide-section ol {
+      margin: 6px 0 0;
+      padding-left: 22px;
+    }
+
+    .callout {
+      margin: 14px 0;
+      padding: 12px 16px;
+      border-left: 4px solid var(--primary);
+      background: var(--soft);
+      border-radius: 0 8px 8px 0;
+      font-size: 0.94rem;
+    }
+
+    pre {
+      margin: 10px 0;
+      padding: 14px 16px;
+      background: #0f172a;
+      color: #f8fafc;
+      border-radius: 10px;
+      overflow-x: auto;
+      font-size: 0.86rem;
+      line-height: 1.5;
+    }
+
+    code {
+      background: #f1f5f9;
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-size: 0.88em;
+    }
+
+    pre code {
+      background: transparent;
+      padding: 0;
+      color: inherit;
+    }
+
+    .checklist {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    .checklist li {
+      margin-bottom: 6px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <h1>팀별 홈페이지 시연 모음</h1>
+      <p class="desc">각 팀 저장소에 제출된 index.html과 리소스를 GitHub Pages로 바로 열어볼 수 있는 시연 페이지입니다.</p>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap">
+      <div class="controls">
+        <input id="searchInput" class="search-box" type="search" placeholder="팀 이름이나 주제 검색 (예: TEAM01)" />
+        <button id="openAllBtn" class="btn" type="button">표시된 팀 새 탭으로 모두 열기</button>
+      </div>
+
+      <section id="teamGrid" class="grid"></section>
+
+      <section id="submit-guide" class="guide-section" aria-labelledby="guideHeading">
+        <h2 id="guideHeading" class="guide-title">제출안내</h2>
+        <p>
+          이 안내는 각 팀(<code>TEAM01</code>~<code>TEAM06</code>)이 완성한 웹/시각화 결과물을 팀 저장소의
+          <code>submit</code> 폴더에 올리고, 시연 포털(<code>admin_main</code>)과 팀 페이지에서 정상 실행되도록 제출하는 방법을 설명합니다.
+        </p>
+
+        <div class="callout">
+          <strong>핵심 원칙:</strong> 모든 결과물은 반드시 <code>submit/index.html</code> 파일로 시작해야 합니다.
+          GitHub Pages는 정적 파일(HTML, CSS, JS, 이미지, 데이터 등)을 기준으로 동작하므로, 시작 파일 이름이
+          <code>index.html</code>이 아니거나 경로가 어긋나면 화면이 열리지 않습니다.
+        </div>
+
+        <h3>1. 접속 사이트 및 제출 경로</h3>
+        <ol>
+          <li>
+            <strong>전체 시연 포털 접속:</strong> 현재 보고 계신 시연 포털
+            (<code>https://datavisualization2026-2.github.io/admin_main/</code>)에서 우리 팀(<code>TEAM01</code>~<code>TEAM06</code>)을 확인합니다.
+          </li>
+          <li>
+            <strong>우리 팀 페이지 및 저장소 이동:</strong> 각 팀 카드의 <strong>홈페이지 열기</strong> 또는 <strong>저장소 보기</strong> 버튼을 눌러 이동합니다.
+          </li>
+          <li>
+            <strong>제출 위치(<code>submit</code> 디렉토리):</strong> 우리 팀 저장소 루트의 <code>index.html</code>에 있는
+            <strong>저장소에 올리기 (submit 폴더)</strong> 메뉴를 누르거나, 저장소에서 <code>submit</code> 폴더 경로(예: <code>.../upload/main/submit</code>)로 들어가 파일들을 올립니다.
+          </li>
+        </ol>
+
+        <h4>올바른 업로드 구조 예시</h4>
+        <pre><code>TEAM01/
+├── index.html          ← (기존 연결 페이지 - 그대로 유지)
+└── submit/
+    ├── index.html      ← (반드시 있어야 하는 시작 파일)
+    ├── style.css
+    ├── app.js
+    └── data/
+        └── result.csv</code></pre>
+
+        <h3>2. 기본 제출 절차 (일반 HTML / CSS / JS)</h3>
+        <ol>
+          <li><strong>파일 준비:</strong> 로컬 컴퓨터의 <code>submit</code> 폴더 안에 시작 파일인 <code>index.html</code>과 함께 이미지, CSS, JS, 데이터 파일 등 필요한 모든 리소스를 모아 둡니다.</li>
+          <li><strong>경로 점검:</strong> <code>index.html</code> 안에서 파일을 불러올 때 <code>/style.css</code>나 <code>/data/a.csv</code>처럼 맨 앞에 <code>/</code>를 붙인 절대 경로 대신, <code>./style.css</code> 또는 <code>./data/a.csv</code>처럼 <code>./</code>로 시작하는 상대 경로를 사용합니다.</li>
+          <li><strong>업로드 및 커밋:</strong> 팀 페이지의 <strong>저장소에 올리기 (submit 폴더)</strong> 메뉴 또는 저장소 업로드 화면(<code>.../upload/main/submit</code>)에서 파일을 끌어다 놓거나 선택한 뒤, 하단에서 <strong>Commit changes</strong>를 눌러 <code>main</code> 브랜치에 반영합니다.</li>
+          <li><strong>동작 확인:</strong> GitHub Pages 빌드가 반영된 뒤(보통 30초~2분 내외), 팀 페이지의 <code>./submit/index.html</code> 실행 링크나 포털을 통해 화면과 이미지/데이터가 깨지지 않고 뜨는지 확인합니다.</li>
+        </ol>
+
+        <h3>3. 프레임워크별 index.html 및 정적 결과물 만들기</h3>
+        <p>
+          GitHub Pages는 Python(Flask) 서버나 Node.js 개발 서버를 직접 실행해 주지 않고 정적 웹 파일(<code>index.html</code> 등)만 서빙합니다.
+          따라서 React나 Flask로 작업한 경우에도 <strong><code>submit/index.html</code>이 진입점이 되도록</strong> 아래 방식대로 준비해 올려야 합니다.
+        </p>
+
+        <h4>A. React로 만든 경우 (index.html 생성 및 빌드)</h4>
+        <p>
+          React 프로젝트는 보통 <code>public/index.html</code>(CRA) 또는 프로젝트 루트의 <code>index.html</code>(Vite)을 원본으로 사용하고,
+          실제 배포 시에는 <strong>빌드 명령으로 생성된 결과물(<code>dist/</code> 또는 <code>build/</code>) 안의 <code>index.html</code>과 번들 파일들</strong>을 <code>submit/</code>에 넣어야 합니다.
+        </p>
+        <ol>
+          <li>
+            <strong>하위 경로 설정 맞추기:</strong> GitHub Pages에서는 <code>/TEAM01/submit/</code> 같은 하위 경로에서 실행되므로 경로가 꼬이지 않도록 설정합니다.
+            <ul>
+              <li><strong>Vite (<code>vite.config.js</code>):</strong> <code>base: './'</code>로 설정합니다.</li>
+              <li><strong>Create React App (<code>package.json</code>):</strong> <code>"homepage": "."</code>로 설정합니다.</li>
+            </ul>
+          </li>
+          <li>
+            <strong>빌드 실행:</strong> 터미널에서 빌드 명령을 실행합니다.
+            <ul>
+              <li>Vite: <code>npm run build</code> → <code>dist/</code> 폴더 생성</li>
+              <li>Create React App: <code>npm run build</code> → <code>build/</code> 폴더 생성</li>
+            </ul>
+          </li>
+          <li><strong><code>submit/</code>에 넣을 파일:</strong> <code>dist</code> 또는 <code>build</code> 폴더 통째로가 아니라 <strong>그 안의 내용물(<code>index.html</code> 및 <code>assets/</code> / <code>static/</code> 등)</strong>을 <code>TEAM0X</code> 저장소의 <code>submit/</code> 폴더 안에 그대로 업로드합니다.</li>
+          <li><strong>라우팅 주의:</strong> 페이지 이동 시 새로고침 404를 피하려면 <code>HashRouter</code>를 쓰거나 단일 <code>index.html</code> 화면 위주로 구성하는 것이 안전합니다.</li>
+        </ol>
+
+        <h4>B. Flask(플라스크)로 만든 경우 (index.html 생성 및 정적 전환)</h4>
+        <p>
+          Flask는 <code>templates/index.html</code>과 <code>static/</code> 폴더, 그리고 <code>app.py</code> 라우트로 동작하지만, GitHub Pages에는 Python 백엔드가 실행되지 않습니다.
+          따라서 <strong>Flask에서 렌더링되는 화면/시각화를 정적 <code>index.html</code>로 내보내거나 프론트엔드(<code>index.html</code> + JS/CSV/JSON) 형태로 구성</strong>해야 합니다.
+        </p>
+        <ol>
+          <li>
+            <strong>실행 중인 Flask 화면을 <code>index.html</code>로 저장하거나 템플릿 정리:</strong>
+            <ul>
+              <li>로컬에서 Flask 앱(<code>python app.py</code>)을 실행한 뒤 브라우저에서 결과 페이지를 열고 저장하거나, <code>templates/index.html</code>을 바탕으로 <code>index.html</code>을 만듭니다.</li>
+              <li><code>templates/index.html</code> 안의 <code>{{ url_for('static', filename='style.css') }}</code> 같은 Jinja 문법이 남아 있다면, 실제 파일 위치에 맞춰 <code>./style.css</code> 또는 <code>./static/style.css</code> 같은 일반 HTML 상대 경로로 바꿉니다.</li>
+            </ul>
+          </li>
+          <li>
+            <strong>정적 파일 배치(<code>submit/</code>):</strong>
+            <ul>
+              <li><code>submit/index.html</code>을 두고, CSS·이미지·차트 스크립트·데이터(<code>data.csv</code> 또는 <code>data.json</code>)를 <code>submit/</code> 아래에 상대 경로로 맞춰 함께 올립니다.</li>
+              <li>만약 Flask 서버 API(<code>/api/...</code>)를 실시간 호출하는 구조였다면 GitHub Pages에서는 백엔드 서버가 없으므로, 미리 뽑아 둔 <code>data.json</code>이나 <code>data.csv</code> 파일을 <code>submit/</code>에 넣고 JavaScript로 직접 읽어 그리도록 수정해야 합니다.</li>
+            </ul>
+          </li>
+        </ol>
+
+        <h3>4. 제출 전 최종 체크리스트</h3>
+        <ul class="checklist">
+          <li>☐ <code>submit/index.html</code> 파일이 <code>submit</code> 폴더 바로 아래에 있는가?</li>
+          <li>☐ <code>index.html</code> 안의 이미지, CSS, JS, 데이터 경로가 <code>./</code>로 시작하는 상대 경로인가?</li>
+          <li>☐ React는 <code>npm run build</code> 결과물(<code>index.html</code> 및 번들 파일)을 올렸고, Flask는 Jinja(<code>url_for</code>)나 서버 의존 없이 <code>index.html</code>과 리소스가 동작하는가?</li>
+          <li>☐ 저장소에서 <strong>Commit changes</strong>를 완료했고, 팀 페이지 및 포털에서 정상 접속되는가?</li>
+        </ul>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    const ORG_NAME = "DataVisualization2026-2";
+    const TEAMS = [
+      { repo: "TEAM01", label: "1팀", topic: "팀 과제 홈페이지 시연" },
+      { repo: "TEAM02", label: "2팀", topic: "팀 과제 홈페이지 시연" },
+      { repo: "TEAM03", label: "3팀", topic: "팀 과제 홈페이지 시연" },
+      { repo: "TEAM04", label: "4팀", topic: "팀 과제 홈페이지 시연" },
+      { repo: "TEAM05", label: "5팀", topic: "팀 과제 홈페이지 시연" },
+      { repo: "TEAM06", label: "6팀", topic: "팀 과제 홈페이지 시연" }
+    ];
+
+    function getPagesUrl(repo) {
+      return `https://${ORG_NAME.toLowerCase()}.github.io/${repo}/`;
+    }
+
+    function getRepoUrl(repo) {
+      return `https://github.com/${ORG_NAME}/${repo}`;
+    }
+
+    function renderCards(filterText = "") {
+      const grid = document.getElementById("teamGrid");
+      const q = filterText.trim().toLowerCase();
+
+      const filtered = TEAMS.filter(t =>
+        t.repo.toLowerCase().includes(q) ||
+        t.label.toLowerCase().includes(q) ||
+        t.topic.toLowerCase().includes(q)
+      );
+
+      grid.innerHTML = "";
+
+      filtered.forEach(team => {
+        const pageUrl = getPagesUrl(team.repo);
+        const repoUrl = getRepoUrl(team.repo);
+
+        const card = document.createElement("article");
+        card.className = "card";
+        card.innerHTML = `
+          <div>
+            <div class="card-top">
+              <h2 class="team-name">${team.label} (${team.repo})</h2>
+              <span class="tag">GitHub Pages</span>
+            </div>
+            <p class="topic">${team.topic}</p>
+          </div>
+          <div class="url-preview" title="${pageUrl}">${pageUrl}</div>
+          <div class="actions">
+            <a class="btn primary" href="${pageUrl}" target="_blank" rel="noopener noreferrer">홈페이지 열기</a>
+            <a class="btn" href="${repoUrl}" target="_blank" rel="noopener noreferrer">저장소 보기</a>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    document.getElementById("searchInput").addEventListener("input", (e) => {
+      renderCards(e.target.value);
+    });
+
+    document.getElementById("openAllBtn").addEventListener("click", () => {
+      const links = Array.from(document.querySelectorAll("#teamGrid .btn.primary"));
+      links.forEach(a => window.open(a.href, "_blank", "noopener,noreferrer"));
+    });
+
+    renderCards();
+  </script>
+</body>
+</html>
