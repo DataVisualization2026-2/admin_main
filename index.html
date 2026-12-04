@@ -260,7 +260,7 @@
   <main>
     <div class="wrap">
       <div class="controls">
-        <input id="searchInput" class="search-box" type="search" placeholder="팀 이름이나 주제 검색 (예: TEAM01)" />
+        <input id="searchInput" class="search-box" type="search" placeholder="팀 이름이나 주제 검색 (예: TEAM07)" />
         <button id="openAllBtn" class="btn" type="button">표시된 팀 새 탭으로 모두 열기</button>
       </div>
 
@@ -269,7 +269,7 @@
       <section id="submit-guide" class="guide-section" aria-labelledby="guideHeading">
         <h2 id="guideHeading" class="guide-title">제출안내</h2>
         <p>
-          이 안내는 각 팀(<code>TEAM01</code>~<code>TEAM06</code>)이 완성한 웹/시각화 결과물을 팀 저장소의
+          이 안내는 각 팀(<code>TEAM01</code>~<code>TEAM07</code>)이 완성한 웹/시각화 결과물을 팀 저장소의
           <code>submit</code> 폴더에 올리고, 시연 포털(<code>admin_main</code>)과 팀 페이지에서 정상 실행되도록 제출하는 방법을 설명합니다.
         </p>
 
@@ -283,7 +283,7 @@
         <ol>
           <li>
             <strong>전체 시연 포털 접속:</strong> 현재 보고 계신 시연 포털
-            (<code>https://datavisualization2026-2.github.io/admin_main/</code>)에서 우리 팀(<code>TEAM01</code>~<code>TEAM06</code>)을 확인합니다.
+            (<code>https://datavisualization2026-2.github.io/admin_main/</code>)에서 우리 팀(<code>TEAM01</code>~<code>TEAM07</code>)을 확인합니다.
           </li>
           <li>
             <strong>우리 팀 페이지 및 저장소 이동:</strong> 각 팀 카드의 <strong>홈페이지 열기</strong> 또는 <strong>저장소 보기</strong> 버튼을 눌러 이동합니다.
@@ -383,63 +383,5 @@
       { repo: "TEAM03", label: "3팀", topic: "팀 과제 홈페이지 시연" },
       { repo: "TEAM04", label: "4팀", topic: "팀 과제 홈페이지 시연" },
       { repo: "TEAM05", label: "5팀", topic: "팀 과제 홈페이지 시연" },
-      { repo: "TEAM06", label: "6팀", topic: "팀 과제 홈페이지 시연" }
-    ];
-
-    function getPagesUrl(repo) {
-      return `https://${ORG_NAME.toLowerCase()}.github.io/${repo}/`;
-    }
-
-    function getRepoUrl(repo) {
-      return `https://github.com/${ORG_NAME}/${repo}`;
-    }
-
-    function renderCards(filterText = "") {
-      const grid = document.getElementById("teamGrid");
-      const q = filterText.trim().toLowerCase();
-
-      const filtered = TEAMS.filter(t =>
-        t.repo.toLowerCase().includes(q) ||
-        t.label.toLowerCase().includes(q) ||
-        t.topic.toLowerCase().includes(q)
-      );
-
-      grid.innerHTML = "";
-
-      filtered.forEach(team => {
-        const pageUrl = getPagesUrl(team.repo);
-        const repoUrl = getRepoUrl(team.repo);
-
-        const card = document.createElement("article");
-        card.className = "card";
-        card.innerHTML = `
-          <div>
-            <div class="card-top">
-              <h2 class="team-name">${team.label} (${team.repo})</h2>
-              <span class="tag">GitHub Pages</span>
-            </div>
-            <p class="topic">${team.topic}</p>
-          </div>
-          <div class="url-preview" title="${pageUrl}">${pageUrl}</div>
-          <div class="actions">
-            <a class="btn primary" href="${pageUrl}" target="_blank" rel="noopener noreferrer">홈페이지 열기</a>
-            <a class="btn" href="${repoUrl}" target="_blank" rel="noopener noreferrer">저장소 보기</a>
-          </div>
-        `;
-        grid.appendChild(card);
-      });
-    }
-
-    document.getElementById("searchInput").addEventListener("input", (e) => {
-      renderCards(e.target.value);
-    });
-
-    document.getElementById("openAllBtn").addEventListener("click", () => {
-      const links = Array.from(document.querySelectorAll("#teamGrid .btn.primary"));
-      links.forEach(a => window.open(a.href, "_blank", "noopener,noreferrer"));
-    });
-
-    renderCards();
-  </script>
-</body>
-</html>
+      { repo: "TEAM06", label: "6팀", topic: "팀 과제 홈페이지 시연" },
+      { repo: "TEAM07", label: "7팀
