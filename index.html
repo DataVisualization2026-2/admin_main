@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>팀별 홈페이지 제출 및 시연 포털</title>
+  <style>
+    :root {
+      --bg: #f4f6fa;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --line: #e2e8f0;
+      --primary: #1d4ed8;
+      --primary-hover: #1e40af;
+      --soft: #eff6ff;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans KR", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    header {
+      background: var(--card);
+      border-bottom: 1px solid var(--line);
+      padding: 24px;
+    }
+
+    .wrap {
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 1.5rem;
+    }
+
+    .desc {
+      margin: 6px 0 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    main {
+      padding: 24px;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 20px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .search-box {
+      flex: 1;
+      min-width: 220px;
+      max-width: 360px;
+      padding: 9px 12px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--card);
+      font: inherit;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 9px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn.primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .btn.primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .team-name {
+      margin: 0;
+      font-size: 1.1rem;
+    }
+
+    .tag {
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--soft);
+      color: var(--primary);
+      white-space: nowrap;
+    }
+
+    .topic {
+      margin: 6px 0 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .url-preview {
+      font-size: 0.8rem;
+      color: var(--muted);
+      background: #f8fafc;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 6px 8px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .actions .btn {
+      flex: 1;
+      min-width: 110px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <h1>팀별 홈페이지 시연 모음</h1>
+      <p class="desc">각 팀 저장소에 제출된 index.html과 리소스를 GitHub Pages로 바로 열어볼 수 있는 시연 페이지입니다.</p>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap">
+      <div class="controls">
+        <input id="searchInput" class="search-box" type="search" placeholder="팀 이름이나 주제 검색 (예: TEAM01)" />
+        <button id="openAllBtn" class="btn" type="button">표시된 팀 새 탭으로 모두 열기</button>
+      </div>
+
+      <section id="teamGrid" class="grid"></section>
+    </div>
+  </main>
+
+  <script>
+    // 조직명과 팀 목록(저장소 이름)을 수업 상황에 맞게 수정하세요.
+    const ORG_NAME = "DataVisualization2026-2";
+    const TEAMS = [
+      { repo: "TEAM01", label: "1팀", topic: "팀 과제 홈페이지 시연" },
+      { repo: "TEAM02", label: "2팀", topic: "팀 과제 홈페이지 시연" },
+      { repo: "TEAM03", label: "3팀", topic: "팀 과제 홈페이지 시연" },
+      { repo: "TEAM04", label: "4팀", topic: "팀 과제 홈페이지 시연" },
+      { repo: "TEAM05", label: "5팀", topic: "팀 과제 홈페이지 시연" },
+      { repo: "TEAM06", label: "6팀", topic: "팀 과제 홈페이지 시연" }
+    ];
+
+    function getPagesUrl(repo) {
+      return `https://${ORG_NAME.toLowerCase()}.github.io/${repo}/`;
+    }
+
+    function getRepoUrl(repo) {
+      return `https://github.com/${ORG_NAME}/${repo}`;
+    }
+
+    function renderCards(filterText = "") {
+      const grid = document.getElementById("teamGrid");
+      const q = filterText.trim().toLowerCase();
+
+      const filtered = TEAMS.filter(t =>
+        t.repo.toLowerCase().includes(q) ||
+        t.label.toLowerCase().includes(q) ||
+        t.topic.toLowerCase().includes(q)
+      );
+
+      grid.innerHTML = "";
+
+      filtered.forEach(team => {
+        const pageUrl = getPagesUrl(team.repo);
+        const repoUrl = getRepoUrl(team.repo);
+
+        const card = document.createElement("article");
+        card.className = "card";
+        card.innerHTML = `
+          <div>
+            <div class="card-top">
+              <h2 class="team-name">${team.label} (${team.repo})</h2>
+              <span class="tag">GitHub Pages</span>
+            </div>
+            <p class="topic">${team.topic}</p>
+          </div>
+          <div class="url-preview" title="${pageUrl}">${pageUrl}</div>
+          <div class="actions">
+            <a class="btn primary" href="${pageUrl}" target="_blank" rel="noopener noreferrer">홈페이지 열기</a>
+            <a class="btn" href="${repoUrl}" target="_blank" rel="noopener noreferrer">저장소 보기</a>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    document.getElementById("searchInput").addEventListener("input", (e) => {
+      renderCards(e.target.value);
+    });
+
+    document.getElementById("openAllBtn").addEventListener("click", () => {
+      const links = Array.from(document.querySelectorAll("#teamGrid .btn.primary"));
+      links.forEach(a => window.open(a.href, "_blank", "noopener,noreferrer"));
+    });
+
+    renderCards();
+  </script>
+</body>
+</html>
